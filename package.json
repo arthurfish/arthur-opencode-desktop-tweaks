@@ -2,7 +2,13 @@
   "name": "arthur-opencode-desktop-tweaks",
   "version": "0.1.0",
   "description": "Bilingual typography and an auto-hiding composer for OpenCode Desktop.",
+  "scripts": {
+    "build": "esbuild src/gui.js --bundle --platform=browser --format=cjs --external:@opencode/plugin/gui --external:solid-js --banner:js=\"// Generated from src/gui.js. Run npm run build to update.\" --outfile=gui-experimental.cjs"
+  },
   "exports": {
     "./gui-experimental": "./gui-experimental.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
   }
 }
